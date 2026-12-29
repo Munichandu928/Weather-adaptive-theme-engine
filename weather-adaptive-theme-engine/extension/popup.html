@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather-Adaptive Theme Engine</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <div class="dot" id="brandDot">W</div>
+      <div>
+        <h1>Weather Theme</h1>
+        <p id="statusSub">Initializing…</p>
+      </div>
+    </div>
+    <label class="switch" title="Enable/Disable extension">
+      <input type="checkbox" id="enabledToggle" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="weather-card">
+    <div class="w-top">
+      <div>
+        <div class="temp" id="popupTemp">--°C</div>
+        <div class="city" id="popupCity">Loading…</div>
+      </div>
+      <span class="badge" id="popupCondition">--</span>
+    </div>
+    <div class="theme-line">
+      <span id="popupThemeName">—</span>
+      <span class="wcag" id="popupWcag">WCAG AA</span>
+    </div>
+    <div class="swatches" id="popupSwatches"></div>
+  </section>
+
+  <section class="controls">
+    <div class="field">
+      <label for="modeSelect">Adaptation Mode</label>
+      <select id="modeSelect">
+        <option value="conservative">Conservative</option>
+        <option value="enhanced">Enhanced</option>
+        <option value="custom">Custom</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="darkSelect">Appearance</label>
+      <select id="darkSelect">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="refreshBtn" type="button" class="btn primary">Refresh</button>
+    <button id="excludeSiteBtn" type="button" class="btn">Exclude Site</button>
+  </div>
+  <div class="actions" style="margin-top:6px;">
+    <button id="restoreTabBtn" type="button" class="btn ghost">Restore Original</button>
+    <button id="optionsBtn" type="button" class="btn ghost">Settings</button>
+  </div>
+
+  <p id="popupNotice" class="notice"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

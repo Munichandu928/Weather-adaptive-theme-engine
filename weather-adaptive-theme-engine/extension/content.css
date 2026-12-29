@@ -1,0 +1,21 @@
+/* Minimal scoped CSS utility styles for adapted pages.
+   NEVER uses universal overrides (*) and NEVER modifies media, SVGs, or code blocks. */
+
+html[data-wate-active="true"] img,
+html[data-wate-active="true"] video,
+html[data-wate-active="true"] picture,
+html[data-wate-active="true"] canvas,
+html[data-wate-active="true"] svg,
+html[data-wate-active="true"] pre,
+html[data-wate-active="true"] code,
+html[data-wate-active="true"] .wate-ignore {
+  filter: none !important;
+  color-scheme: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-wate-active="true"],
+  html[data-wate-active="true"] body {
+    transition-duration: 0.01ms !important;
+  }
+}

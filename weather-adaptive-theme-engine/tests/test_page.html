@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather-Adaptive Theme Engine — Extension Test Page</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 20px; background: #fff; color: #111; }
+    header, footer { padding: 14px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 16px; }
+    article { padding: 16px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 16px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow-x: auto; }
+    .media-box { width: 100%; height: 120px; background: linear-gradient(120deg, #0ea5e9, #8b5cf6, #ec4899); border-radius: 8px; display: grid; place-items: center; color: #fff; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sample Multi-Element Test Page</h1>
+    <nav><a href="#content">Article</a> · <a href="#dynamic">Dynamic Content</a> · <a href="#code">Code Block</a></nav>
+  </header>
+
+  <main id="content">
+    <article>
+      <h2>Static Semantic Article</h2>
+      <p>Use the Chrome extension popup to switch between <strong>Conservative</strong>, <strong>Enhanced</strong>, and <strong>Custom</strong> modes, toggle dark mode, or click <em>Restore Original</em>.</p>
+      <div class="media-box" role="img" aria-label="Protected gradient media box">Protected Media Element</div>
+      <p><label for="testInput">Form input:</label> <input id="testInput" type="text" value="Editable text" /></p>
+      <button type="submit">Sample Submit Button</button>
+    </article>
+
+    <section id="code">
+      <h2>Protected Code & SVG</h2>
+      <pre><code>function adapt() { return '--wate-bg'; }</code></pre>
+      <svg width="160" height="44" role="img" aria-label="Protected SVG logo">
+        <rect x="0" y="0" width="160" height="44" rx="8" fill="#0F766E" />
+        <text x="16" y="28" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">Brand SVG</text>
+      </svg>
+    </section>
+
+    <section id="dynamic" style="margin-top:16px;">
+      <h2>Dynamically Loaded Content Test</h2>
+      <button id="spawnCardBtn" type="button">Inject New Dynamic Card</button>
+      <div id="dynamicContainer" style="margin-top:10px;"></div>
+    </section>
+  </main>
+
+  <footer>Sample test page for verifying scoped CSS adaptation and MutationObserver safety.</footer>
+
+  <script>
+    let count = 0;
+    document.getElementById('spawnCardBtn').addEventListener('click', () => {
+      count += 1;
+      const card = document.createElement('article');
+      card.innerHTML = `<h3>Dynamic Card #${count}</h3><p>Added after initial page load to verify safe MutationObserver tagging.</p>`;
+      document.getElementById('dynamicContainer').appendChild(card);
+    });
+  </script>
+</body>
+</html>

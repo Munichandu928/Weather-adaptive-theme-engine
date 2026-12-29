@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather-Adaptive Theme Engine — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Weather-Adaptive Theme Engine Settings</h1>
+      <p>Configure backend connection, adaptation intensity, weather mode, and excluded websites. API secrets never live in this extension.</p>
+    </header>
+
+    <form id="settingsForm" class="card">
+      <div class="grid">
+        <div>
+          <label for="backendUrl">Backend API URL</label>
+          <input id="backendUrl" type="url" required placeholder="http://127.0.0.1:5000" />
+        </div>
+        <div>
+          <label for="city">Preferred City (Live Mode)</label>
+          <input id="city" type="text" placeholder="Bengaluru" />
+        </div>
+        <div>
+          <label for="adaptationMode">Adaptation Mode</label>
+          <select id="adaptationMode">
+            <option value="conservative">Conservative (Minimal changes)</option>
+            <option value="enhanced">Enhanced (Cards, nav & buttons)</option>
+            <option value="custom">Custom (User-defined parameters)</option>
+          </select>
+        </div>
+        <div>
+          <label for="darkMode">Dark Mode</label>
+          <select id="darkMode">
+            <option value="auto">Auto (Time schedule)</option>
+            <option value="light">Always Light</option>
+            <option value="dark">Always Dark</option>
+          </select>
+        </div>
+        <div>
+          <label for="colorTemperature">Colour Temperature</label>
+          <select id="colorTemperature">
+            <option value="warm">Warm</option>
+            <option value="neutral">Neutral</option>
+            <option value="cool">Cool</option>
+          </select>
+        </div>
+        <div>
+          <label for="demoCondition">Demo Weather Preset</label>
+          <select id="demoCondition">
+            <option value="sunny">Sunny</option>
+            <option value="partly_cloudy">Partly Cloudy</option>
+            <option value="cloudy">Cloudy</option>
+            <option value="rainy">Rainy</option>
+            <option value="thunderstorm">Thunderstorm</option>
+            <option value="snow">Snow</option>
+            <option value="fog">Fog</option>
+            <option value="mist">Mist</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sliders">
+        <div>
+          <label for="themeIntensity">Theme Intensity: <strong id="intensityLbl">70%</strong></label>
+          <input id="themeIntensity" type="range" min="0" max="100" value="70" />
+        </div>
+        <div>
+          <label for="brightnessOffset">Brightness Offset: <strong id="brightnessLbl">0%</strong></label>
+          <input id="brightnessOffset" type="range" min="-30" max="30" value="0" />
+        </div>
+        <div>
+          <label for="transitionMs">Transition Duration: <strong id="transitionLbl">600ms</strong></label>
+          <input id="transitionMs" type="range" min="0" max="2000" step="50" value="600" />
+        </div>
+      </div>
+
+      <div class="checks">
+        <label><input id="demoMode" type="checkbox" /> Use Demo Mode (Simulated weather, no backend call)</label>
+        <label><input id="weatherEnabled" type="checkbox" /> Enable Weather Adaptation</label>
+        <label><input id="timeEnabled" type="checkbox" /> Enable Time-Based Adaptation</label>
+        <label><input id="reducedMotion" type="checkbox" /> Reduced Motion</label>
+      </div>
+
+      <div>
+        <label for="exclusionsText">Website Exclusions (one domain per line)</label>
+        <textarea id="exclusionsText" rows="5" placeholder="mail.google.com&#10;figma.com"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Save Settings</button>
+        <button type="button" id="resetBtn" class="btn">Restore Defaults</button>
+        <span id="statusMsg" class="status"></span>
+      </div>
+    </form>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

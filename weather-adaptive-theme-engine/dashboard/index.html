@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather-Adaptive Theme Engine — Dashboard</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="wate-header">
+    <div class="wate-header-inner">
+      <div class="wate-brand">
+        <div class="wate-logo" aria-hidden="true">W</div>
+        <div>
+          <h1>Weather-Adaptive Theme Engine</h1>
+          <p>Context-aware, WCAG 2.1 AA validated dynamic UI theming</p>
+        </div>
+      </div>
+
+      <div class="wate-header-actions">
+        <span id="extStatusPill" class="wate-pill wate-pill--warn">Extension: Not Detected</span>
+        <span id="apiStatusPill" class="wate-pill">API: Checking…</span>
+        <button id="demoToggleBtn" class="wate-btn wate-btn--secondary wate-btn--sm" type="button">
+          Demo Mode: ON
+        </button>
+        <div id="authHeaderSlot">
+          <button id="openAuthBtn" class="wate-btn wate-btn--sm" type="button">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wate-container">
+    <!-- Demo Mode Simulation Bar -->
+    <section id="demoBar" class="wate-card wate-demo-bar" aria-label="Demo weather simulator">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <div>
+          <h2 class="wate-card-title">Demo Mode Simulator <span class="wate-pill wate-pill--accent" style="margin-left:0.4rem;">Simulated · No API Calls</span></h2>
+          <p class="wate-card-sub">Switch weather conditions and local hour instantaneously to preview deterministic HSL adaptation.</p>
+        </div>
+        <button id="useLiveWeatherBtn" class="wate-btn wate-btn--ghost wate-btn--sm" type="button">Switch to Live Weather</button>
+      </div>
+      <div id="demoChips" class="wate-demo-chips"></div>
+      <div class="wate-demo-hour-row">
+        <label class="wate-label" for="demoHourSlider" style="margin:0;">Local Time</label>
+        <input id="demoHourSlider" class="wate-range" type="range" min="0" max="23" value="10" />
+        <span id="demoHourReadout" class="wate-pill">10:00 · morning</span>
+      </div>
+    </section>
+
+    <!-- Top Overview Grid -->
+    <section class="wate-grid-2">
+      <!-- Weather Card -->
+      <article class="wate-card" aria-live="polite">
+        <div class="wate-card-header">
+          <div>
+            <h2 class="wate-card-title">Weather Overview</h2>
+            <p id="weatherLocationLine" class="wate-card-sub">Bengaluru (Demo), IN</p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <span id="weatherSourcePill" class="wate-pill">Demo Data</span>
+            <span id="lastUpdatedPill" class="wate-pill">Updated just now</span>
+          </div>
+        </div>
+
+        <div class="wate-weather-main">
+          <div>
+            <div id="weatherTemp" class="wate-temp">29.5°C</div>
+            <div id="weatherDesc" style="font-size:0.9rem;color:var(--wate-text-secondary);text-transform:capitalize;margin-top:0.25rem;">clear sky</div>
+          </div>
+          <div style="text-align:right;">
+            <span id="weatherCondPill" class="wate-pill wate-pill--accent">sunny</span>
+            <div id="localTimeDisplay" style="font-size:0.82rem;color:var(--wate-text-muted);margin-top:0.35rem;">Local: 10:00 · Morning</div>
+          </div>
+        </div>
+
+        <div class="wate-metrics">
+          <div class="wate-metric">
+            <div class="wate-metric-label">Humidity</div>
+            <div id="metricHumidity" class="wate-metric-val">42%</div>
+          </div>
+          <div class="wate-metric">
+            <div class="wate-metric-label">Clouds</div>
+            <div id="metricClouds" class="wate-metric-val">8%</div>
+          </div>
+          <div class="wate-metric">
+            <div class="wate-metric-label">Wind</div>
+            <div id="metricWind" class="wate-metric-val">2.9 m/s</div>
+          </div>
+          <div class="wate-metric">
+            <div class="wate-metric-label">Base Hue</div>
+            <div id="metricHue" class="wate-metric-val">38.0°</div>
+          </div>
+        </div>
+
+        <form id="citySearchForm" class="wate-search-row">
+          <label for="cityInput" class="sr-only">Search city weather</label>
+          <input id="cityInput" class="wate-input" type="text" placeholder="Search city (e.g. Tokyo, London, Mumbai)" />
+          <button class="wate-btn" type="submit">Fetch City</button>
+          <button id="geoBtn" class="wate-btn wate-btn--secondary" type="button" title="Only requested when you click">Use My Location</button>
+        </form>
+        <div id="geoHint" class="wate-note">Privacy: location is never accessed or sent without your explicit click and browser permission.</div>
+      </article>
+
+      <!-- Active Theme Summary Card -->
+      <article class="wate-card">
+        <div class="wate-card-header">
+          <div>
+            <h2 class="wate-card-title">Active Theme Engine</h2>
+            <p id="activeThemeName" class="wate-card-sub">Sunlit Amber · Morning (Light)</p>
+          </div>
+          <span id="wcagBadge" class="wate-pill wate-pill--ok">WCAG AA · Pass</span>
+        </div>
+
+        <div class="wate-metrics" style="grid-template-columns:repeat(2,1fr);margin-bottom:0.85rem;">
+          <div class="wate-metric">
+            <div class="wate-metric-label">Adaptation Mode</div>
+            <div id="activeModeReadout" class="wate-metric-val" style="text-transform:capitalize;">enhanced</div>
+          </div>
+          <div class="wate-metric">
+            <div class="wate-metric-label">Decision Source</div>
+            <div id="activeSourceReadout" class="wate-metric-val">weather</div>
+          </div>
+          <div class="wate-metric">
+            <div class="wate-metric-label">Min Contrast (Text)</div>
+            <div id="wcagMinRatio" class="wate-metric-val">4.50:1</div>
+          </div>
+          <div class="wate-metric">
+            <div class="wate-metric-label">Auto-Fixed Pairs</div>
+            <div id="wcagFixedCount" class="wate-metric-val">0</div>
+          </div>
+        </div>
+
+        <div id="decisionExplanation" class="wate-note">
+          Weather condition evaluated with continuous HSL mapping and verified against WCAG 2.1 AA.
+        </div>
+
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.85rem;">
+          <button id="saveThemePresetBtn" class="wate-btn wate-btn--sm" type="button">Save Theme Preset</button>
+          <button id="copyCssVarsBtn" class="wate-btn wate-btn--secondary wate-btn--sm" type="button">Copy --wate-* CSS</button>
+          <button id="pushToExtBtn" class="wate-btn wate-btn--ghost wate-btn--sm" type="button">Sync to Extension</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Main Workspace: Live Preview + Personalization Controls -->
+    <section class="wate-grid-main">
+      <!-- Live Preview Sandbox -->
+      <article class="wate-card">
+        <div class="wate-card-header">
+          <div>
+            <h2 class="wate-card-title">Live Website Adaptation Preview</h2>
+            <p class="wate-card-sub">Demonstrates scoped <code>--wate-*</code> adaptation while protecting media, SVGs, and code blocks.</p>
+          </div>
+          <span id="previewModePill" class="wate-pill">Mode: enhanced</span>
+        </div>
+
+        <div id="previewShell" class="wate-preview-shell" data-preview-mode="enhanced">
+          <div class="wate-preview-chrome">
+            <div class="wate-preview-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>https://example-article.local/weather-ui</span>
+            <span id="previewContrastTag">AA Verified</span>
+          </div>
+          <div class="wate-preview-body">
+            <div class="wate-preview-nav">
+              <strong style="font-size:0.86rem;">EditorialSite</strong>
+              <div style="display:flex;gap:0.75rem;font-size:0.78rem;align-items:center;">
+                <a href="#previewShell">Articles</a>
+                <a href="#previewShell">Guides</a>
+                <button class="wate-btn wate-btn--sm" type="button">Subscribe</button>
+              </div>
+            </div>
+
+            <div class="wate-preview-hero">
+              <div class="wate-preview-card">
+                <span class="wate-pill wate-pill--accent" style="margin-bottom:0.45rem;">Featured Essay</span>
+                <h3 style="margin:0 0 0.35rem;font-size:1.05rem;">Designing Calm, Weather-Aware Interfaces</h3>
+                <p style="margin:0 0 0.65rem;font-size:0.8rem;color:var(--wate-text-secondary);">
+                  Foreground text, cards, and interactive controls automatically preserve at least 4.5:1 readability contrast across changing atmospheric conditions.
+                </p>
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+                  <button class="wate-btn wate-btn--sm" type="button">Read Story</button>
+                  <button class="wate-btn wate-btn--secondary wate-btn--sm" type="button">Bookmark</button>
+                  <a href="#previewShell" style="font-size:0.76rem;">Learn more →</a>
+                </div>
+              </div>
+              <div class="wate-preview-media" role="img" aria-label="Protected media sample unaffected by color inversion">
+                Protected Media Element (Unaltered)
+              </div>
+            </div>
+
+            <div class="wate-row-2">
+              <div class="wate-preview-card">
+                <label class="wate-label" for="previewSampleInput">Accessible Form Control</label>
+                <input id="previewSampleInput" class="wate-input" type="text" value="Adaptive focus ring & border" readonly />
+              </div>
+              <pre class="wate-preview-code"><code>/* Protected code block */
+.surface { background: var(--wate-card-bg); }</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Personalization Controls -->
+      <aside class="wate-card">
+        <div class="wate-card-header">
+          <div>
+            <h2 class="wate-card-title">Personalization Controls</h2>
+            <p class="wate-card-sub">User preference always outranks automatic weather adaptation.</p>
+          </div>
+          <button id="restoreDefaultsBtn" class="wate-btn wate-btn--ghost wate-btn--sm" type="button">Reset</button>
+        </div>
+
+        <div class="wate-controls-grid">
+          <div>
+            <span class="wate-label">Adaptation Mode</span>
+            <div id="modeSegmented" class="wate-segmented" role="group" aria-label="Adaptation mode">
+              <button type="button" data-mode="conservative">Conservative</button>
+              <button type="button" data-mode="enhanced" class="active">Enhanced</button>
+              <button type="button" data-mode="custom">Custom</button>
+            </div>
+          </div>
+
+          <div class="wate-row-2">
+            <div>
+              <label class="wate-label" for="controlModeSelect">Control Mode</label>
+              <select id="controlModeSelect" class="wate-select">
+                <option value="auto">Automatic</option>
+                <option value="manual">Manual Override</option>
+              </select>
+            </div>
+            <div>
+              <label class="wate-label" for="manualThemeSelect">Manual Theme</label>
+              <select id="manualThemeSelect" class="wate-select">
+                <option value="sunny">Sunny</option>
+                <option value="partly_cloudy">Partly Cloudy</option>
+                <option value="cloudy">Cloudy</option>
+                <option value="rainy">Rainy</option>
+                <option value="thunderstorm">Thunderstorm</option>
+                <option value="snow">Snow</option>
+                <option value="fog">Fog</option>
+                <option value="mist">Mist</option>
+                <option value="night">Night</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="wate-row-2">
+            <div>
+              <label class="wate-label" for="darkModeSelect">Dark Mode</label>
+              <select id="darkModeSelect" class="wate-select">
+                <option value="auto">Auto (Schedule)</option>
+                <option value="light">Always Light</option>
+                <option value="dark">Always Dark</option>
+              </select>
+            </div>
+            <div>
+              <label class="wate-label" for="colorTempSelect">Colour Temperature</label>
+              <select id="colorTempSelect" class="wate-select">
+                <option value="warm">Warm</option>
+                <option value="neutral" selected>Neutral</option>
+                <option value="cool">Cool</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="wate-slider-header">
+              <label for="intensitySlider" style="font-weight:600;color:var(--wate-text-secondary);">Theme Intensity</label>
+              <span id="intensityValue">70%</span>
+            </div>
+            <input id="intensitySlider" class="wate-range" type="range" min="0" max="100" value="70" />
+          </div>
+
+          <div>
+            <div class="wate-slider-header">
+              <label for="brightnessSlider" style="font-weight:600;color:var(--wate-text-secondary);">Brightness Offset</label>
+              <span id="brightnessValue">0%</span>
+            </div>
+            <input id="brightnessSlider" class="wate-range" type="range" min="-30" max="30" value="0" />
+          </div>
+
+          <div>
+            <div class="wate-slider-header">
+              <label for="transitionSlider" style="font-weight:600;color:var(--wate-text-secondary);">Transition Duration</label>
+              <span id="transitionValue">600ms</span>
+            </div>
+            <input id="transitionSlider" class="wate-range" type="range" min="0" max="2000" step="50" value="600" />
+          </div>
+
+          <div class="wate-toggle-row">
+            <label for="weatherEnabledToggle">Weather Adaptation</label>
+            <input id="weatherEnabledToggle" type="checkbox" checked />
+          </div>
+          <div class="wate-toggle-row">
+            <label for="timeEnabledToggle">Time-Based Adaptation</label>
+            <input id="timeEnabledToggle" type="checkbox" checked />
+          </div>
+          <div class="wate-toggle-row">
+            <label for="reducedMotionToggle">Reduced Motion</label>
+            <input id="reducedMotionToggle" type="checkbox" />
+          </div>
+
+          <button id="savePreferencesBtn" class="wate-btn" type="button">Save Preferences</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Generated Colour Palette -->
+    <section class="wate-card">
+      <div class="wate-card-header">
+        <div>
+          <h2 class="wate-card-title">Generated Colour Palette (16 Semantic Tokens)</h2>
+          <p class="wate-card-sub">Click any swatch to copy its hex value. All variables use the <code>--wate-*</code> namespace to avoid CSS collisions.</p>
+        </div>
+        <button id="toggleWcagTableBtn" class="wate-btn wate-btn--secondary wate-btn--sm" type="button">Toggle WCAG Report</button>
+      </div>
+      <div id="paletteSwatches" class="wate-swatches"></div>
+      <div id="wcagReportContainer" class="wate-table-wrap" style="display:none;margin-top:1rem;"></div>
+    </section>
+
+    <!-- Management Tabs -->
+    <section class="wate-card">
+      <div class="wate-tabs" role="tablist">
+        <button class="wate-tab active" role="tab" data-tab="schedules" type="button">Daily Schedules</button>
+        <button class="wate-tab" role="tab" data-tab="saved" type="button">Saved Themes & Locations</button>
+        <button class="wate-tab" role="tab" data-tab="exclusions" type="button">Website Exclusions</button>
+        <button class="wate-tab" role="tab" data-tab="history" type="button">Theme History</button>
+      </div>
+
+      <!-- Schedules Panel -->
+      <div id="tab-schedules" class="wate-tab-panel active">
+        <div class="wate-table-wrap">
+          <table class="wate-table">
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Start Hour</th>
+                <th>End Hour</th>
+                <th>Tone</th>
+                <th>Force Dark</th>
+                <th>Enabled</th>
+              </tr>
+            </thead>
+            <tbody id="schedulesTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:0.85rem;display:flex;justify-content:flex-end;">
+          <button id="saveSchedulesBtn" class="wate-btn wate-btn--sm" type="button">Save Schedules</button>
+        </div>
+      </div>
+
+      <!-- Saved Themes & Locations Panel -->
+      <div id="tab-saved" class="wate-tab-panel">
+        <div class="wate-grid-2">
+          <div>
+            <h3 class="wate-card-title" style="margin-bottom:0.65rem;">Saved Theme Configurations</h3>
+            <div id="savedThemesList" class="wate-empty">Sign in to save and manage reusable theme presets.</div>
+          </div>
+          <div>
+            <h3 class="wate-card-title" style="margin-bottom:0.65rem;">Saved Locations</h3>
+            <form id="addLocationForm" style="display:grid;grid-template-columns:1fr 90px 90px auto;gap:0.4rem;margin-bottom:0.75rem;">
+              <input id="locCityInput" class="wate-input" type="text" placeholder="City" required />
+              <input id="locLatInput" class="wate-input" type="number" step="0.0001" placeholder="Lat" required />
+              <input id="locLonInput" class="wate-input" type="number" step="0.0001" placeholder="Lon" required />
+              <button class="wate-btn wate-btn--sm" type="submit">Add</button>
+            </form>
+            <div id="savedLocationsList" class="wate-empty">Sign in to persist favorite cities.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exclusions Panel -->
+      <div id="tab-exclusions" class="wate-tab-panel">
+        <form id="addExclusionForm" class="wate-search-row" style="margin-top:0;margin-bottom:0.85rem;">
+          <input id="exclDomainInput" class="wate-input" type="text" placeholder="Domain to exclude (e.g. figma.com, mail.google.com)" required />
+          <input id="exclReasonInput" class="wate-input" type="text" placeholder="Reason (optional)" />
+          <button class="wate-btn wate-btn--sm" type="submit">Exclude Domain</button>
+        </form>
+        <div id="exclusionsList" class="wate-empty">No excluded websites yet.</div>
+      </div>
+
+      <!-- History Panel -->
+      <div id="tab-history" class="wate-tab-panel">
+        <div class="wate-table-wrap">
+          <table class="wate-table">
+            <thead>
+              <tr>
+                <th>Theme</th>
+                <th>Condition</th>
+                <th>Period</th>
+                <th>Mode</th>
+                <th>Palette</th>
+                <th>WCAG</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wate-footer">
+    <span>Weather-Adaptive Theme Engine · Privacy-First (no demographic profiling)</span>
+    <span>OpenWeather API secrets stay strictly on the Flask backend</span>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="wate-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="wate-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+        <h2 id="authModalTitle" class="wate-card-title">Sign In</h2>
+        <button id="closeAuthBtn" class="wate-btn wate-btn--ghost wate-btn--sm" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="wate-tabs" style="margin-bottom:0.85rem;">
+        <button id="authTabLogin" class="wate-tab active" type="button">Login</button>
+        <button id="authTabRegister" class="wate-tab" type="button">Register</button>
+      </div>
+
+      <form id="loginForm" style="display:grid;gap:0.7rem;">
+        <div>
+          <label class="wate-label" for="loginIdentifier">Email or Username</label>
+          <input id="loginIdentifier" class="wate-input" type="text" required autocomplete="username" />
+        </div>
+        <div>
+          <label class="wate-label" for="loginPassword">Password</label>
+          <input id="loginPassword" class="wate-input" type="password" required autocomplete="current-password" />
+        </div>
+        <div id="loginError" style="font-size:0.78rem;color:#B91C1C;display:none;"></div>
+        <button class="wate-btn" type="submit">Sign In</button>
+      </form>
+
+      <form id="registerForm" style="display:none;gap:0.7rem;">
+        <div>
+          <label class="wate-label" for="regUsername">Username</label>
+          <input id="regUsername" class="wate-input" type="text" minlength="3" required autocomplete="username" />
+        </div>
+        <div>
+          <label class="wate-label" for="regEmail">Email</label>
+          <input id="regEmail" class="wate-input" type="email" required autocomplete="email" />
+        </div>
+        <div>
+          <label class="wate-label" for="regPassword">Password (min 8 characters)</label>
+          <input id="regPassword" class="wate-input" type="password" minlength="8" required autocomplete="new-password" />
+        </div>
+        <div id="regError" style="font-size:0.78rem;color:#B91C1C;display:none;"></div>
+        <button class="wate-btn" type="submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastRegion" class="wate-toast-region" aria-live="polite"></div>
+
+  <script src="/shared/theme-core.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/preview.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

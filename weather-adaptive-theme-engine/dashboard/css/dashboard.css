@@ -1,0 +1,682 @@
+/* Responsive Dashboard Layout & Components */
+
+.wate-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--wate-card-bg);
+  border-bottom: 1px solid var(--wate-border);
+  transition: background-color var(--wate-transition-ms) ease, border-color var(--wate-transition-ms) ease;
+}
+
+.wate-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.wate-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.wate-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--wate-button-bg);
+  color: var(--wate-button-text);
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: background-color var(--wate-transition-ms) ease;
+}
+
+.wate-brand h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.wate-brand p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--wate-text-muted);
+}
+
+.wate-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.wate-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Badges & pills */
+.wate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: var(--wate-surface);
+  color: var(--wate-text-secondary);
+  border: 1px solid var(--wate-border);
+  white-space: nowrap;
+}
+
+.wate-pill--accent {
+  background: var(--wate-accent);
+  color: var(--wate-accent-text);
+  border-color: transparent;
+}
+
+.wate-pill--ok::before,
+.wate-pill--warn::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16A34A;
+}
+
+.wate-pill--warn::before {
+  background: #D97706;
+}
+
+/* Cards */
+.wate-card {
+  background: var(--wate-card-bg);
+  border: 1px solid var(--wate-border);
+  border-radius: var(--wate-radius);
+  padding: 1.25rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: background-color var(--wate-transition-ms) ease, border-color var(--wate-transition-ms) ease;
+}
+
+.wate-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.wate-card-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--wate-text-primary);
+}
+
+.wate-card-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--wate-text-muted);
+}
+
+/* Buttons */
+.wate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--wate-radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--wate-button-bg);
+  color: var(--wate-button-text);
+  transition: background-color 180ms ease, transform 120ms ease, border-color 180ms ease;
+}
+
+.wate-btn:hover {
+  background: var(--wate-button-hover);
+}
+
+.wate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wate-btn--secondary {
+  background: var(--wate-surface);
+  color: var(--wate-text-primary);
+  border-color: var(--wate-border);
+}
+
+.wate-btn--secondary:hover {
+  background: var(--wate-bg);
+}
+
+.wate-btn--ghost {
+  background: transparent;
+  color: var(--wate-text-secondary);
+  border-color: var(--wate-border);
+}
+
+.wate-btn--ghost:hover {
+  background: var(--wate-surface);
+}
+
+.wate-btn--danger {
+  background: #B91C1C;
+  color: #FFFFFF;
+}
+
+.wate-btn--sm {
+  padding: 0.34rem 0.65rem;
+  font-size: 0.76rem;
+}
+
+/* Forms */
+.wate-input, .wate-select {
+  width: 100%;
+  padding: 0.48rem 0.72rem;
+  border-radius: var(--wate-radius-sm);
+  border: 1px solid var(--wate-border);
+  background: var(--wate-card-bg);
+  color: var(--wate-text-primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  transition: border-color 180ms ease, background-color var(--wate-transition-ms) ease;
+}
+
+.wate-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--wate-text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.wate-range {
+  width: 100%;
+  accent-color: var(--wate-primary);
+}
+
+/* Demo bar */
+.wate-demo-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.wate-demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.wate-chip {
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--wate-border);
+  background: var(--wate-surface);
+  color: var(--wate-text-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wate-chip.active {
+  background: var(--wate-button-bg);
+  color: var(--wate-button-text);
+  border-color: transparent;
+}
+
+.wate-demo-hour-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Overview grid */
+.wate-grid-2 {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.25rem;
+}
+
+.wate-grid-main {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.wate-weather-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0 0.85rem;
+}
+
+.wate-temp {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--wate-primary);
+}
+
+.wate-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.wate-metric {
+  background: var(--wate-surface);
+  border: 1px solid var(--wate-border);
+  border-radius: var(--wate-radius-sm);
+  padding: 0.6rem 0.7rem;
+}
+
+.wate-metric-label {
+  font-size: 0.7rem;
+  color: var(--wate-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wate-metric-val {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--wate-text-primary);
+  margin-top: 0.15rem;
+}
+
+.wate-search-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.wate-search-row .wate-input {
+  flex: 1;
+  min-width: 170px;
+}
+
+.wate-note {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--wate-radius-sm);
+  background: var(--wate-surface);
+  border-left: 3px solid var(--wate-primary);
+  font-size: 0.78rem;
+  color: var(--wate-text-secondary);
+}
+
+/* Swatches */
+.wate-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 0.65rem;
+}
+
+.wate-swatch {
+  border: 1px solid var(--wate-border);
+  border-radius: var(--wate-radius-sm);
+  overflow: hidden;
+  background: var(--wate-card-bg);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  font-family: inherit;
+}
+
+.wate-swatch-color {
+  height: 46px;
+  width: 100%;
+}
+
+.wate-swatch-meta {
+  padding: 0.42rem 0.5rem;
+}
+
+.wate-swatch-name {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--wate-text-primary);
+}
+
+.wate-swatch-hex {
+  display: block;
+  font-family: var(--wate-mono);
+  font-size: 0.7rem;
+  color: var(--wate-text-muted);
+}
+
+/* Controls panel */
+.wate-controls-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.wate-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.wate-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--wate-surface);
+  border: 1px solid var(--wate-border);
+  border-radius: var(--wate-radius-sm);
+  padding: 3px;
+  gap: 3px;
+}
+
+.wate-segmented button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.35rem;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--wate-text-secondary);
+}
+
+.wate-segmented button.active {
+  background: var(--wate-button-bg);
+  color: var(--wate-button-text);
+}
+
+.wate-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--wate-text-secondary);
+}
+
+.wate-slider-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 0.2rem;
+}
+
+/* Sandbox live preview */
+.wate-preview-shell {
+  border: 1px solid var(--wate-border);
+  border-radius: var(--wate-radius);
+  overflow: hidden;
+  background: var(--wate-bg);
+  color: var(--wate-text-primary);
+  transition: background-color var(--wate-transition-ms) ease, color var(--wate-transition-ms) ease;
+}
+
+.wate-preview-chrome {
+  background: var(--wate-surface);
+  border-bottom: 1px solid var(--wate-border);
+  padding: 0.45rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--wate-text-muted);
+}
+
+.wate-preview-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.wate-preview-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--wate-border);
+}
+
+.wate-preview-body {
+  padding: 1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.wate-preview-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--wate-radius-sm);
+  background: var(--wate-card-bg);
+  border: 1px solid var(--wate-border);
+}
+
+.wate-preview-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.wate-preview-card {
+  background: var(--wate-card-bg);
+  border: 1px solid var(--wate-border);
+  border-radius: var(--wate-radius-sm);
+  padding: 0.85rem;
+}
+
+.wate-preview-media {
+  height: 112px;
+  border-radius: var(--wate-radius-sm);
+  background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 55%, #EC4899 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.6rem;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.wate-preview-code {
+  background: #0F172A;
+  color: #E2E8F0;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--wate-radius-sm);
+  font-size: 0.74rem;
+  overflow-x: auto;
+  margin: 0;
+}
+
+.wate-preview-shell[data-preview-mode="conservative"] .wate-preview-nav,
+.wate-preview-shell[data-preview-mode="conservative"] .wate-preview-card {
+  border-color: #CBD5E1;
+}
+
+/* Tabs */
+.wate-tabs {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--wate-border);
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.wate-tab {
+  border: none;
+  background: transparent;
+  color: var(--wate-text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--wate-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wate-tab.active {
+  background: var(--wate-surface);
+  color: var(--wate-primary);
+}
+
+.wate-tab-panel {
+  display: none;
+}
+
+.wate-tab-panel.active {
+  display: block;
+}
+
+/* Tables */
+.wate-table-wrap {
+  overflow-x: auto;
+}
+
+.wate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.wate-table th, .wate-table td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--wate-border);
+  text-align: left;
+}
+
+.wate-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--wate-text-muted);
+}
+
+.wate-mini-swatches {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.wate-mini-swatches span {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.wate-pass {
+  color: #15803D;
+  font-weight: 700;
+}
+
+.wate-fail {
+  color: #B91C1C;
+  font-weight: 700;
+}
+
+/* Modal */
+.wate-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  display: none;
+  place-items: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.wate-modal-backdrop.open {
+  display: grid;
+}
+
+.wate-modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--wate-card-bg);
+  border: 1px solid var(--wate-border);
+  border-radius: var(--wate-radius);
+  padding: 1.35rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Toast */
+.wate-toast-region {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  z-index: 120;
+}
+
+.wate-toast {
+  background: var(--wate-text-primary);
+  color: var(--wate-bg);
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--wate-radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.wate-empty {
+  padding: 1.1rem;
+  border: 1px dashed var(--wate-border);
+  border-radius: var(--wate-radius-sm);
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--wate-text-muted);
+}
+
+.wate-footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+  font-size: 0.76rem;
+  color: var(--wate-text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 980px) {
+  .wate-grid-2,
+  .wate-grid-main,
+  .wate-preview-hero {
+    grid-template-columns: 1fr;
+  }
+  .wate-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

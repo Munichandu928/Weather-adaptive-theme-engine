@@ -1,0 +1,77 @@
+/* Base reset, namespaced --wate-* defaults, accessibility & reduced motion */
+:root {
+  --wate-primary: #1D4ED8;
+  --wate-secondary: #0F766E;
+  --wate-accent: #C2410C;
+  --wate-accent-text: #FFFFFF;
+  --wate-bg: #F4F7FB;
+  --wate-surface: #E9EFF7;
+  --wate-card-bg: #FFFFFF;
+  --wate-text-primary: #111827;
+  --wate-text-secondary: #334155;
+  --wate-text-muted: #4B5563;
+  --wate-border: #CBD5E1;
+  --wate-link: #1D4ED8;
+  --wate-button-bg: #1D4ED8;
+  --wate-button-text: #FFFFFF;
+  --wate-button-hover: #1E40AF;
+  --wate-focus-ring: #C2410C;
+  --wate-transition-ms: 600ms;
+  --wate-radius: 14px;
+  --wate-radius-sm: 9px;
+  --wate-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --wate-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--wate-font);
+  background-color: var(--wate-bg);
+  color: var(--wate-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--wate-transition-ms) ease, color var(--wate-transition-ms) ease;
+}
+
+body.wate-reduced-motion *,
+body.wate-reduced-motion *::before,
+body.wate-reduced-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+a {
+  color: var(--wate-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--wate-focus-ring);
+  outline-offset: 2px;
+}
+
+code, pre {
+  font-family: var(--wate-mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
